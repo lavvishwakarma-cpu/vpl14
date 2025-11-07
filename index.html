@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VPL 14 • VNVCC Foundation</title>
+  <meta name="description" content="Official VPL 14 microsite by VNVCC Foundation: fixtures, rules, points, highlights, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;         /* dark stadium sky */
+      --panel:#111831;
+      --accent:#ffd24d;     /* gold */
+      --accent-2:#6cf;      /* cyan */
+      --text:#e9edf3;
+      --muted:#a8b0c0;
+      --ok:#2bd673;
+      --bad:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:radial-gradient(1200px 500px at 50% 0%, #1b2440 0%, var(--bg) 60%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--accent)}
+    .container{max-width:1100px;margin:auto;padding:24px}
+    header{
+      position:relative;
+      padding:28px 0 14px;
+      border-bottom:1px solid #24304f;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:54px;height:54px;border-radius:50%;background: conic-gradient(from 200deg, #39d37a, #2aa7ff, #39d37a);display:grid;place-items:center;box-shadow:0 0 0 3px #0d152b}
+    .logo span{display:block;width:30px;height:30px;border-radius:50%;background:radial-gradient(#fff, #ffd24d 60%)}
+    h1{margin:0;font-weight:800;letter-spacing:0.2px}
+    .subtitle{color:var(--muted);margin-top:2px}
+
+    .grid{display:grid;gap:18px}
+    @media(min-width:900px){.grid{grid-template-columns:3fr 2fr}}
+
+    .card{background:linear-gradient(180deg, #0f1833, #0c1327);border:1px solid #1e2a48;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+    .card h2{margin:0;padding:16px 18px;border-bottom:1px solid #1f2a47;background:linear-gradient(180deg, #111a37 0%, #0f1731 100%);font-size:18px}
+    .card .body{padding:16px 18px}
+
+    .pill{display:inline-flex;gap:8px;align-items:center;background:#172242;border:1px solid #28345b;color:#c9d3eb;padding:6px 10px;border-radius:999px;font-size:12px}
+    .pill b{color:var(--accent)}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px 10px;border-bottom:1px dashed #273357;font-size:14px}
+    th{color:#bcd0ff;font-weight:700;text-align:left}
+    tr:hover td{background:#0d1530}
+    .time{white-space:nowrap;color:#9fb2db}
+    .winner{color:var(--ok);font-weight:700}
+
+    .rules li{margin:8px 0;color:#d6dbeb}
+    .rules small{color:var(--muted)}
+
+    footer{padding:40px 0;color:#95a1bf}
+    .cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{appearance:none;border:none;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#1a2139}
+    .btn-secondary{background:#172242;color:#c7d3ff;border:1px solid #273460}
+
+    .badge{padding:2px 8px;border-radius:999px;background:#172242;border:1px solid #273a6a;color:#bcd0ff;font-size:12px}
+    .grid-3{display:grid;gap:16px}@media(min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" title="VNVCC Foundation"><span></span></div>
+        <div>
+          <h1>VPL 14 <span class="badge">Tennis Ball League</span></h1>
+          <div class="subtitle">Organised by <b>VNVCC Foundation</b> • Venue: VNVCC Ground • 26 Oct – 23 Nov</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" style="margin-top:18px">
+      <article class="card">
+        <h2>Fixtures & Results</h2>
+        <div class="body">
+          <div class="pill" style="margin-bottom:10px">Match format: <b>10 overs / side</b> • Toss: 10 min prior</div>
+          <table id="fixtures">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Day / Date</th>
+                <th>Time</th>
+                <th>Match</th>
+                <th>Teams</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h2>Standings (Points)</h2>
+        <div class="body">
+          <table id="table-points">
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>P</th>
+                <th>W</th>
+                <th>L</th>
+                <th>Pts</th>
+                <th>NRR</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div style="margin-top:10px;color:var(--muted);font-size:12px">Win = 2 • Tie/NR = 1 • Loss = 0</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid-3" style="margin-top:18px">
+      <article class="card">
+        <h2>Rules (Quick)</h2>
+        <div class="body">
+          <ol class="rules">
+            <li>Matches start <b>06:20 AM</b> sharp.</li>
+            <li>Each team plays <b>4 league matches</b>; Top-2 → Final.</li>
+            <li>Powerplay: first 3 overs — max 3 fielders outside 30 yards.</li>
+            <li>Remaining overs — max 5 fielders outside 30 yards.</li>
+            <li>Free hit on all no‑balls. Time penalties apply for slow over-rate.</li>
+            <li>NRR breaks ties, then head‑to‑head → wickets lost → Super Over.</li>
+          </ol>
+          <small>Full rulebook available on poster; this is the quick reference.</small>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Leaders (Day 1)</h2>
+        <div class="body">
+          <div><b>Batting:</b> Deva 47, Ujwal 45, Santosh 37, Tavish 39</div>
+          <div style="margin-top:6px"><b>Bowling:</b> Manish 5/29, Pavan 3/4, Anil 3/33</div>
+          <div style="margin-top:8px;color:var(--muted);font-size:12px">Update this block weekly with latest stats.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Contact</h2>
+        <div class="body">
+          <p>For participation, fixtures, or payments: <b>Ashish (Coordinator)</b></p>
+          <ul>
+            <li>WhatsApp group: VPL 14</li>
+            <li>Mail: vnvcc.foundation@example.com</li>
+          </ul>
+          <div class="cta">
+            <button class="btn btn-primary" onclick="window.print()">Print Page</button>
+            <button class="btn btn-secondary" onclick="exportCSV()">Download Fixtures CSV</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="container">
+      <div>© <span id="year"></span> VNVCC Foundation • Built for the VPL 14 community.</div>
+    </footer>
+  </div>
+
+<script>
+// ---------- Data (edit here) ----------
+const TEAMS = ["Team Rohan","Team Pankaj","KBCC-A","KBCC-B"]; // used in table
+
+const fixtures = [
+  { no:1, day:"Day 1", date:"26 Oct", time:"06:20 – 07:50", label:"Match 1", teams:["Team Rohan","Team Pankaj"], result:{ winner:"Team Rohan", by:"15 runs" } },
+  { no:2, day:"Day 1", date:"26 Oct", time:"08:00 – 09:30", label:"Match 2", teams:["Team Rohan","KBCC-A"], result:{ winner:"Team Rohan", by:"10 balls remaining" } },
+  { no:3, day:"Day 1", date:"26 Oct", time:"09:40 – 11:10", label:"Match 3", teams:["KBCC-A","KBCC-B"], result:{ winner:"KBCC-B", by:"8 wickets" } },
+  { no:4, day:"Day 2", date:"09 Nov", time:"06:20 – 07:50", label:"Match 4", teams:["Team Pankaj","KBCC-B"], result:null },
+  { no:5, day:"Day 2", date:"09 Nov", time:"08:00 – 09:30", label:"Match 5", teams:["KBCC-A","Team Pankaj"], result:null },
+  { no:6, day:"Day 2", date:"09 Nov", time:"09:40 – 11:10", label:"Match 6", teams:["Team Rohan","KBCC-B"], result:null },
+  { no:7, day:"Day 3", date:"23 Nov", time:"06:20 – 07:50", label:"Match 7", teams:["KBCC-A","KBCC-B"], result:null },
+  { no:8, day:"Day 3", date:"23 Nov", time:"08:00 – 09:30", label:"Match 8", teams:["Team Rohan","Team Pankaj"], result:null },
+  { no:9, day:"Day 3", date:"23 Nov", time:"09:40 – 11:10", label:"Final", teams:["Top 2 Teams"], result:null }
+];
+
+// Optional: NRR snapshot after Day 1
+const nrr = {
+  "Team Rohan": 1.51,
+  "Team Pankaj": -1.50,
+  "KBCC-A": -3.15,
+  "KBCC-B": 5.90
+};
+
+// ---------- Render Fixtures ----------
+const tbody = document.querySelector('#fixtures tbody');
+fixtures.forEach(m => {
+    <td>${m.no}</td>
+    <td>${m.day} • ${m.date}</td>
+    <td class="time">${m.time}</td>
+    <td>${m.teams.join(' vs ')}</td>
+    <td>${m.result ? `<span class="winner">${m.result.winner}</span> • ${m.result.by}` : '<span class="badge">TBA</span>'}</td>
+  tbody.appendChild(tr);
+});
+
+// ---------- Simple points from known results ----------
+fixtures.filter(m=>m.result && TEAMS.includes(m.teams[0]) && TEAMS.includes(m.teams[1])).forEach(m=>{
+  const [A,B] = m.teams; const win = m.result.winner;
+  points[A].P++; points[B].P++;
+  if(win===A){points[A].W++; points[B].L++;}
+  else if(win===B){points[B].W++; points[A].L++;}
+});
+
+function rowPoints(team){
+  const pts = p.W*2; // no ties recorded yet
+  return `<tr><td>${team}</td><td>${p.P}</td><td>${p.W}</td><td>${p.L}</td><td>${pts}</td><td>${(p.NRR>=0?'+':'')+p.NRR.toFixed(2)}</td></tr>`;
+}
+
+const tPoints = document.querySelector('#table-points tbody');
+TEAMS.sort((a,b)=> (points[b].W*2 - points[a].W*2) || (points[b].NRR - points[a].NRR)).forEach(team=>{
+  tPoints.insertAdjacentHTML('beforeend', rowPoints(team));
+});
+
+// ---------- CSV Export ----------
+function exportCSV(){
+  const header = ['No','Day','Date','Time','Label','Teams'];
+  const rows = fixtures.map(m=>[m.no,m.day,m.date,m.time,m.label,m.teams.join(' vs ')]);
+  const csv = [header, ...rows].map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'VPL14_fixtures.csv';
+  a.click();
+}
+window.exportCSV = exportCSV;
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+  const p = points[team];
+const points = Object.fromEntries(TEAMS.map(t=>[t,{P:0,W:0,L:0,NRR:nrr[t]??0}]));
+  `;
+    <td>${m.label}</td>
+  const tr = document.createElement('tr');
